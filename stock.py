@@ -59,7 +59,7 @@ class StockMixin(object):
             product2lines.setdefault(product.id, []).append(product)
 
         cursor = transaction.connection.cursor()
-        for in_products in grouped_slice(product2lines.keys()):
+        for in_products in grouped_slice(product2lines.keys(), count=1000):
             product_ids = reduce_ids(move.product, in_products)
             query = (move
                 .select(
@@ -120,7 +120,7 @@ class StockMixin(object):
             product2lines.setdefault(product.id, []).append(product)
 
         cursor = transaction.connection.cursor()
-        for in_products in grouped_slice(product2lines.keys()):
+        for in_products in grouped_slice(product2lines.keys(), count=1000):
             product_ids = reduce_ids(move.product, in_products)
             query = (move
                 .select(
